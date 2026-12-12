@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using IctBaden.Framework.Logging;
 using Microsoft.Extensions.Logging;
 using Xunit;
@@ -43,12 +44,13 @@ public sealed class ConsoleLoggerTests : IDisposable
     }
 
     [Fact]
-    public void ConsoleLogShouldOnlyShowWarningsAndErrors()
+    public async Task ConsoleLogShouldOnlyShowWarningsAndErrors()
     {
         var logTextSoFar = _consoleWriter.ToString();
         if (string.IsNullOrEmpty(logTextSoFar)) logTextSoFar = " ";
 
         _logger.LogTrace("LogTrace");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         var logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = _consoleWriter.ToString();
         if (string.IsNullOrEmpty(logTextSoFar)) logTextSoFar = " ";
@@ -56,6 +58,7 @@ public sealed class ConsoleLoggerTests : IDisposable
         Assert.DoesNotContain("LogTrace", logText);
         
         _logger.LogDebug("LogDebug");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = _consoleWriter.ToString();
         if (string.IsNullOrEmpty(logTextSoFar)) logTextSoFar = " ";
@@ -63,6 +66,7 @@ public sealed class ConsoleLoggerTests : IDisposable
         Assert.DoesNotContain("LogDebug", logText);
 
         _logger.LogInformation("LogInformation");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = logText;
         if (string.IsNullOrEmpty(logTextSoFar)) logTextSoFar = " ";
@@ -70,20 +74,26 @@ public sealed class ConsoleLoggerTests : IDisposable
         Assert.DoesNotContain("LogInformation", logText);
         
         _logger.LogWarning("LogWarning");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = logText;
         _testOutputHelper.WriteLine(">>>> Log output 4: " + logText);
+        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogWarning", logText);
 
         _logger.LogError("LogError");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = logText;
         _testOutputHelper.WriteLine(">>>> Log output 5: " + logText);
+        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogError", logText);
 
         _logger.LogCritical("LogCritical");
+        await Task.Delay(200, TestContext.Current.CancellationToken);
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         _testOutputHelper.WriteLine(">>>> Log output 6: " + logText);
+        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogCritical", logText);
     }
 
