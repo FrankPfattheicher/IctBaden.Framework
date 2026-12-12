@@ -62,6 +62,7 @@ public static class ApplicationInfo
                 }
             }
 
+#if NET5_0_OR_GREATER
             path = Environment.ProcessPath != null 
                 ? Path.GetDirectoryName(Environment.ProcessPath)
                 : null;
@@ -69,6 +70,7 @@ public static class ApplicationInfo
             {
                 return path;
             }
+#endif
 
             path = AppContext.BaseDirectory;
             return Directory.Exists(path)
@@ -99,7 +101,9 @@ public static class ApplicationInfo
 
             var moduleName = assembly.GetName().Name?.ToLower(CultureInfo.InvariantCulture) ?? string.Empty;
             return moduleName.Contains("testrunner", StringComparison.OrdinalIgnoreCase) ||
-                   moduleName.Contains("testhost", StringComparison.OrdinalIgnoreCase);
+                   moduleName.Contains("testhost", StringComparison.OrdinalIgnoreCase) ||
+                   moduleName.EndsWith(".test", StringComparison.OrdinalIgnoreCase) ||
+                   moduleName.EndsWith(".tests", StringComparison.OrdinalIgnoreCase);
         }
     }
     

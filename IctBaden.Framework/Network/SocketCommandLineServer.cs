@@ -7,6 +7,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using IctBaden.Framework.AppUtils;
+// ReSharper disable ReplaceSubstringWithRangeIndexer
 
 namespace IctBaden.Framework.Network;
 
@@ -355,11 +356,16 @@ public sealed class SocketCommandLineServer : IDisposable
 
                     foreach (var eoc in Eoc)
                     {
-                        if (!rxString.Contains(eoc, StringComparison.InvariantCulture)) 
+                        if (string.IsNullOrEmpty(eoc) || rxString.IndexOf(eoc, StringComparison.InvariantCulture) < 0)
                             continue;
 
-                        rxString = rxString.Replace(eoc, string.Empty, StringComparison.OrdinalIgnoreCase);
-                        if (!string.IsNullOrEmpty(StartOfCommand))
+                        var endOfCommandIndex = rxString.IndexOf(eoc, StringComparison.OrdinalIgnoreCase);
+                        while (endOfCommandIndex >= 0)
+                        {
+                            rxString = rxString.Substring(0, endOfCommandIndex) + rxString.Substring(endOfCommandIndex + eoc.Length);
+                            endOfCommandIndex = rxString.IndexOf(eoc, endOfCommandIndex, StringComparison.OrdinalIgnoreCase);
+                        }
+                        if (!string.IsNullOrEmpty(StartOfCommand) && StartOfCommand != null)
                         {
                             var start = rxString.IndexOf(StartOfCommand, StringComparison.Ordinal);
                             rxString = start >= 0 ? rxString.Substring(start + 1) : string.Empty;

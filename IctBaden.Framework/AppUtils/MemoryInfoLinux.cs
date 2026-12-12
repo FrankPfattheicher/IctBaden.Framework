@@ -4,9 +4,13 @@ using System.Text.RegularExpressions;
 
 namespace IctBaden.Framework.AppUtils;
 
-public partial class MemoryInfoLinux : IMemoryInfo
+public class MemoryInfoLinux : IMemoryInfo
 {
     private const string MemInfo = "/proc/meminfo";
+    private static Regex? _regexMemTotal;
+    private static Regex? _regexMemAvailable;
+    private static Regex? _regexVirtualTotal;
+    private static Regex? _regexVirtualAvailable;
 
     private ulong _ramTotalBytes;
     private ulong _ramAvailableBytes;
@@ -61,13 +65,9 @@ public partial class MemoryInfoLinux : IMemoryInfo
     }
 
 #pragma warning disable MA0009
-    [GeneratedRegex(@"MemTotal\:\s+(\w+)\s+")]
-    private static partial Regex RegexMemTotal();
-    [GeneratedRegex(@"MemAvailable\:\s+(\w+)\s+")]
-    private static partial Regex RegexMemAvailable();
-    [GeneratedRegex(@"SwapTotal\:\s+(\w+)\s+")]
-    private static partial Regex RegexVirtualTotal();
-    [GeneratedRegex(@"SwapFree\:\s+(\w+)\s+")]
-    private static partial Regex RegexVirtualAvailable();
+    private static Regex RegexMemTotal() => _regexMemTotal ??= new Regex(@"MemTotal\:\s+(\w+)\s+");
+    private static Regex RegexMemAvailable() => _regexMemAvailable ??= new Regex(@"MemAvailable\:\s+(\w+)\s+");
+    private static Regex RegexVirtualTotal() => _regexVirtualTotal ??= new Regex(@"SwapTotal\:\s+(\w+)\s+");
+    private static Regex RegexVirtualAvailable() => _regexVirtualAvailable ??= new Regex(@"SwapFree\:\s+(\w+)\s+");
 #pragma warning restore MA0009
 }

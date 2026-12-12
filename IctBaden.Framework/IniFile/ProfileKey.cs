@@ -77,7 +77,7 @@ public class ProfileKey
     {
         get
         {
-            long.TryParse(_keyValue, NumberStyles.Any, CultureInfo.InvariantCulture, out var longVal);
+            _ = long.TryParse(_keyValue, NumberStyles.Any, CultureInfo.InvariantCulture, out var longVal);
             return longVal;
         }
         set
@@ -95,7 +95,7 @@ public class ProfileKey
     {
         get
         {
-            double.TryParse(_keyValue, NumberStyles.Any, CultureInfo.InvariantCulture, out var doubleValue);
+            _ = double.TryParse(_keyValue, NumberStyles.Any, CultureInfo.InvariantCulture, out var doubleValue);
             return doubleValue;
         }
         set

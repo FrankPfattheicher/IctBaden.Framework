@@ -28,12 +28,16 @@ namespace IctBaden.Framework.Timer;
 /// 6 - Sat      Saturday
 ///
 /// </summary>
-public partial class CronSchedule
+public class CronSchedule
 {
-    private static readonly Regex DividedRegex = RegexDivided();
-    private static readonly Regex RangeRegex = RegexRange();
-    private static readonly Regex WildRegex = RegexWild();
-    private static readonly Regex ListRegex = RegexList();
+    private static Regex? _regexDivided;
+    private static Regex? _regexRange;
+    private static Regex? _regexWild;
+    private static Regex? _regexList;
+    private static Regex DividedRegex => RegexDivided();
+    private static Regex RangeRegex => RegexRange();
+    private static Regex WildRegex => RegexWild();
+    private static Regex ListRegex => RegexList();
 #pragma warning disable MA0009
     private static readonly Regex ValidationRegex = new(DividedRegex + "|" + RangeRegex + "|" + WildRegex + "|" + ListRegex);
 #pragma warning restore MA0009
@@ -52,12 +56,12 @@ public partial class CronSchedule
         var weekday = new[] {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
         for (var w = 0; w < weekday.Length; w++)
         {
-            _expression = _expression.Replace(weekday[w], w.ToString(CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase);
+            _expression = _expression.Replace(weekday[w], w.ToString(CultureInfo.InvariantCulture));
         }
         var month = new[] {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC" };
         for (var m = 0; m < month.Length; m++)
         {
-            _expression = _expression.Replace(month[m], m.ToString(CultureInfo.InvariantCulture), StringComparison.OrdinalIgnoreCase);
+            _expression = _expression.Replace(month[m], m.ToString(CultureInfo.InvariantCulture));
         }
         Generate();
     }
@@ -219,9 +223,9 @@ public partial class CronSchedule
         var split = configuration.Split('-');
         var start = int.Parse(split[0], CultureInfo.InvariantCulture);
         int end;
-        if (split[1].Contains('/', StringComparison.Ordinal))
+        if (split[1].Contains('/'))
         {
-            split = split[1].Split("/".ToCharArray());
+            split = split[1].Split('/');
             end = int.Parse(split[0], CultureInfo.InvariantCulture);
             var divisor = int.Parse(split[1], CultureInfo.InvariantCulture);
 
@@ -252,19 +256,15 @@ public partial class CronSchedule
             return [];
 
         return configuration
-            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
             .Select(int.Parse)
             .ToArray();
     }
 
 #pragma warning disable MA0009
-    [GeneratedRegex(@"(\*/\d+)")]
-    private static partial Regex RegexDivided();
-    [GeneratedRegex(@"(\d+\-\d+)\/?(\d+)?")]
-    private static partial Regex RegexRange();
-    [GeneratedRegex(@"(\*)")]
-    private static partial Regex RegexWild();
-    [GeneratedRegex(@"(((\d+,)*\d+)+)")]
-    private static partial Regex RegexList();
+    private static Regex RegexDivided() => _regexDivided ??= new Regex(@"(\*/\d+)");
+    private static Regex RegexRange() => _regexRange ??= new Regex(@"(\d+\-\d+)\/?(\d+)?");
+    private static Regex RegexWild() => _regexWild ??= new Regex(@"(\*)");
+    private static Regex RegexList() => _regexList ??= new Regex(@"(((\d+,)*\d+)+)");
 #pragma warning restore MA0009
 }

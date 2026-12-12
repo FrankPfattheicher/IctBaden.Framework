@@ -98,7 +98,7 @@ public class SimpleHttpProcessor(Socket socket, SimpleHttpServer server)
             {
                 QueryParameters = queryString.Split('&')
                     .Select(param => param.Split('='))
-                    .ToDictionary(kv => kv[0], kv => kv[^1], StringComparer.OrdinalIgnoreCase);
+                    .ToDictionary(kv => kv[0], kv => kv[kv.Length - 1], StringComparer.OrdinalIgnoreCase);
             }
             catch (Exception ex)
             {

@@ -18,8 +18,10 @@ using IctBaden.Framework.Types;
 
 namespace IctBaden.Framework;
 
-public partial class CsvFile
+public class CsvFile
 {
+    private static Regex? _regexLineDataDoubleQuotes;
+    private static Regex? _regexLineDataSingleQuotes;
     public string FileName { get; private set; }
     public DateTime LastFileChange { get; private set; }
     public string LoadError { get; private set; }
@@ -146,7 +148,7 @@ public partial class CsvFile
         // ReSharper disable once LoopCanBePartlyConvertedToQuery
         foreach (var separator in possibleSeparators)
         {
-            if (!lineData.Contains(separator, StringComparison.InvariantCultureIgnoreCase)) continue;
+            if (!lineData.Contains(separator)) continue;
             Separator = separator;
             return;
         }
@@ -191,9 +193,7 @@ public partial class CsvFile
     }
 
 #pragma warning disable MA0009
-    [GeneratedRegex("\"[^\"]+\"")]
-    private static partial Regex RegexLineDataDoubleQuotes();
-    [GeneratedRegex("\'[^\"]+\'")]
-    private static partial Regex RegexLineDataSingleQuotes();
+    private static Regex RegexLineDataDoubleQuotes() => _regexLineDataDoubleQuotes ??= new Regex("\"[^\"]+\"");
+    private static Regex RegexLineDataSingleQuotes() => _regexLineDataSingleQuotes ??= new Regex("\\'[^\"]+\\'");
 #pragma warning restore MA0009
 }

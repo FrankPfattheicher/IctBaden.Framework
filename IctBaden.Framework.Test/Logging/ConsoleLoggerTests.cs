@@ -10,6 +10,7 @@ namespace IctBaden.Framework.Test.Logging;
 public sealed class ConsoleLoggerTests : IDisposable
 {
     private readonly ITestOutputHelper _testOutputHelper;
+    private readonly TextWriter _originalConsoleOut;
     private readonly StringWriter _consoleWriter;
     private readonly ILogger _logger;
     private bool _disposed;
@@ -17,6 +18,7 @@ public sealed class ConsoleLoggerTests : IDisposable
     public ConsoleLoggerTests(ITestOutputHelper testOutputHelper)
     {
         _testOutputHelper = testOutputHelper;
+        _originalConsoleOut = Console.Out;
         _consoleWriter = new StringWriter();
         Console.SetOut(_consoleWriter);
         
@@ -92,6 +94,7 @@ public sealed class ConsoleLoggerTests : IDisposable
         }
 
         _disposed = true;
+        Console.SetOut(_originalConsoleOut);
         _consoleWriter.Dispose();
     }
 

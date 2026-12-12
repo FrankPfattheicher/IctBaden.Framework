@@ -27,11 +27,11 @@ public static class NamingConverter
 
     public static string ToCamelCase(string str) => string
         .Concat(str.Substring(0, 1)
-            .ToLower(CultureInfo.InvariantCulture), str.AsSpan(1));
+            .ToLower(CultureInfo.InvariantCulture), str.Substring(1));
 
     public static string ToPascalCase(string str) => string
         .Concat(str.Substring(0, 1)
-            .ToUpper(CultureInfo.InvariantCulture), str.AsSpan(1));
+            .ToUpper(CultureInfo.InvariantCulture), str.Substring(1));
 
     /// <summary>
     /// Converts a string to Pascal case identifier

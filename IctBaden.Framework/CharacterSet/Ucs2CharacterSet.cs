@@ -13,7 +13,7 @@ public static class Ucs2CharacterSet
         var unicodeText = new StringBuilder();
         foreach (var uniChar in textToEncode)
         {
-            unicodeText.Append(CultureInfo.InvariantCulture, $"{(uint)uniChar:X4}");
+            unicodeText.Append(((uint)uniChar).ToString("X4", CultureInfo.InvariantCulture));
         }
         return unicodeText.ToString();
     }
@@ -25,7 +25,7 @@ public static class Ucs2CharacterSet
             var decoded = new StringBuilder();
             for (var cx = 0; cx < textToDecode.Length; cx += 4)
             {
-                if (!int.TryParse(textToDecode.AsSpan(cx, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var utf16))
+                if (!int.TryParse(textToDecode.Substring(cx, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var utf16))
                     break;
                 decoded.Append((char)utf16);
             }

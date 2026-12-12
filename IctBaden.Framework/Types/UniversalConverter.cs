@@ -17,8 +17,10 @@ using IList = System.Collections.IList;
 namespace IctBaden.Framework.Types;
 
 [SuppressMessage("Security", "MA0009:Add regex evaluation timeout")]
-public static partial class UniversalConverter
+public static class UniversalConverter
 {
+    private static Regex? _regexFormatDays;
+    private static Regex? _regexFormatFull;
     public static object? GetDefault(Type type)
     {
         return type.IsValueType ? Activator.CreateInstance(type) : null;
@@ -254,7 +256,7 @@ public static partial class UniversalConverter
             return TimeSpan.Zero;
         }
 
-        var negative = txt.StartsWith('-');
+        var negative = txt.StartsWith("-", StringComparison.Ordinal);
         if (negative)
             txt = txt.Substring(1);
 
@@ -283,9 +285,7 @@ public static partial class UniversalConverter
         return TimeSpan.Zero;
     }
 
-    [GeneratedRegex("^([0-9]+)$")]
-    private static partial Regex RegexFormatDays();
+    private static Regex RegexFormatDays() => _regexFormatDays ??= new Regex("^([0-9]+)$");
     //                                  12           34         5        6  7       8  9
-    [GeneratedRegex(@"^(([0-9]+)\.)?(([0-9]+)\:([0-9]+))(\:([0-9]+)(\.([0-9]+))?)?$")]
-    private static partial Regex RegexFormatFull();
+    private static Regex RegexFormatFull() => _regexFormatFull ??= new Regex(@"^(([0-9]+)\.)?(([0-9]+)\:([0-9]+))(\:([0-9]+)(\.([0-9]+))?)?$");
 }

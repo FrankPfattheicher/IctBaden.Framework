@@ -1,16 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.Memory;
 using Microsoft.Extensions.Logging;
+// ReSharper disable ReplaceSubstringWithRangeIndexer
 
 // ReSharper disable MemberCanBePrivate.Global
 
 namespace IctBaden.Framework.Logging;
 
+[SuppressMessage("Usage", "CA2263:Generische Überladung bevorzugen, wenn der Typ bekannt ist")]
 public static class Logger
 {
 #pragma warning disable MA0069
@@ -97,7 +100,9 @@ public static class Logger
 
     public static LogLevel GetLevelFromFirstChar(string? logLevel, LogLevel defaultLevel = LogLevel.Trace)
     {
-        var firstChar = string.IsNullOrEmpty(logLevel) ? "_" : logLevel.Substring(0, 1);
+        var firstChar = logLevel == null || string.IsNullOrEmpty(logLevel) 
+            ? "_" 
+            : logLevel.Substring(0, 1);
         var possibleLevels = Enum.GetNames(typeof(LogLevel));
         var matchedLevel =
             possibleLevels.FirstOrDefault(n => n.StartsWith(firstChar, StringComparison.InvariantCultureIgnoreCase))

@@ -20,8 +20,10 @@ using System.Text.RegularExpressions;
 using AppUtils;
 using Types;
 
-public partial class Profile
+public class Profile
 {
+    private static Regex? _regexSectionFmt;
+    private static Regex? _regexKeyFmt;
     public ProfileSectionCollection Sections { get; private set; }
 
     public string FileName { get; private set; }
@@ -64,7 +66,7 @@ public partial class Profile
         if (!string.IsNullOrEmpty(profileName) && File.Exists(profileName))
         {
             LastFileChange = File.GetLastWriteTime(profileName);
-            ReadOnly = (File.GetAttributes(profileName) & FileAttributes.ReadOnly) != FileAttributes.None;
+            ReadOnly = File.GetAttributes(profileName).HasFlag(FileAttributes.ReadOnly);
             Load();
         }
         else
@@ -259,10 +261,8 @@ public partial class Profile
 
 #pragma warning disable MA0009
 #pragma warning disable MA0023
-    [GeneratedRegex(@"^\[(.*)\]", RegexOptions.Compiled)]
-    private static partial Regex RegexSectionFmt();
-    [GeneratedRegex("^([^=]+)=(.*)$", RegexOptions.Compiled)]
-    private static partial Regex RegexKeyFmt();
+    private static Regex RegexSectionFmt() => _regexSectionFmt ??= new Regex(@"^\[(.*)\]", RegexOptions.Compiled);
+    private static Regex RegexKeyFmt() => _regexKeyFmt ??= new Regex("^([^=]+)=(.*)$", RegexOptions.Compiled);
 #pragma warning restore MA0023
 #pragma warning restore MA0009
 

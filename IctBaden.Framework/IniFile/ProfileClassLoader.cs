@@ -37,7 +37,6 @@ public class ProfileClassLoader
     /// </summary>
     /// <param name="targetObject">Object </param>
     /// <param name="iniFile">Profile including the section</param>
-    /// <returns></returns>
     public void LoadClass(object targetObject, Profile iniFile)
     {
         var type = targetObject.GetType();
@@ -51,7 +50,6 @@ public class ProfileClassLoader
     /// <param name="targetObject">Object </param>
     /// <param name="iniFile">Profile including the section</param>
     /// <param name="sectionName">Name of the section to load properties from</param>
-    /// <returns></returns>
     public void LoadClass(object targetObject, Profile iniFile, string sectionName)
     {
         var iniSection = iniFile[sectionName];

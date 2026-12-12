@@ -26,9 +26,9 @@ public class CsvData
         LineNumber = lineNumber;
         Columns = columns.ToList();
         ColumnNames = columns
-            .Select(name => name.Replace(" ", "", StringComparison.OrdinalIgnoreCase)
-                .Replace("-", "", StringComparison.OrdinalIgnoreCase)
-                .Replace("-", "", StringComparison.OrdinalIgnoreCase))
+            .Select(name => name.Replace(" ", "")
+                .Replace("-", "")
+                .Replace("-", ""))
             .ToList();
         RawData = rawData;
         Fields = [];

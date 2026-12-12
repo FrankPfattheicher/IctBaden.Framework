@@ -15,7 +15,7 @@ public static class FileSystemNaming
         // ReSharper disable once ForeachCanBeConvertedToQueryUsingAnotherGetEnumerator
         foreach (var c in invalidChars)
         {
-            validFileName = validFileName.Replace(c.ToString(), string.Empty, StringComparison.OrdinalIgnoreCase);
+            validFileName = validFileName.Replace(c.ToString(), string.Empty);
         }
         return validFileName;
     }
@@ -26,7 +26,13 @@ public static class FileSystemNaming
         // ReSharper disable once LoopCanBeConvertedToQuery
         foreach (var pair in values)
         {
-            resolved = resolved.Replace("%" + pair.Key + "%", pair.Value, StringComparison.OrdinalIgnoreCase);
+            var placeholder = "%" + pair.Key + "%";
+            var index = resolved.IndexOf(placeholder, StringComparison.OrdinalIgnoreCase);
+            while (index >= 0)
+            {
+                resolved = resolved.Substring(0, index) + pair.Value + resolved.Substring(index + placeholder.Length);
+                index = resolved.IndexOf(placeholder, index + pair.Value.Length, StringComparison.OrdinalIgnoreCase);
+            }
         }
         return resolved;
     }
@@ -62,7 +68,7 @@ public static class FileSystemNaming
         //     return path + separator1;
         //
         // return path + separator2;
-        if (path.Contains(separator2, StringComparison.OrdinalIgnoreCase))
+        if (path.IndexOf(separator2[0]) >= 0)
             return path + separator2;
 
         // If there is not an "alt" separator I add a "normal" one.

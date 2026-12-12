@@ -65,7 +65,7 @@ internal class DisplayInfoWindows : IDisplayInfo
             var result = GetDpiForMonitor(hMonitor, MonitorDpiType.MDT_ANGULAR_DPI, out var dpiX, out _);
             if (result == 0) // S_OK
             {
-                if ((hMonitor & 0xFF) == monitor)
+                if ((hMonitor.ToInt64() & 0xFF) == monitor)
                 {
                     // Calculate scaling factor
                     scalingFactor = (float)(Math.Round(96.0 / dpiX * 100) / 100.0f);

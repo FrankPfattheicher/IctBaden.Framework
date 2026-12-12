@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using IctBaden.Framework.AppUtils;
 using IctBaden.Framework.Logging;
 using Microsoft.Extensions.Logging;
@@ -21,6 +22,6 @@ internal static class Program
         logger.LogCritical("TIMESTAMP");
 
         var temp = SystemInfo.GetSystemTemperature();
-        logger.LogInformation("System temperature: {Temp}°C", temp.ToString("F1"));
+        logger.LogInformation("System temperature: {Temp}°C", temp.ToString("F1", CultureInfo.CurrentUICulture));
     }
 }

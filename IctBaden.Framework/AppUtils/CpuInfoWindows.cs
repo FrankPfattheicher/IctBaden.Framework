@@ -9,7 +9,7 @@ using System.Threading;
 
 namespace IctBaden.Framework.AppUtils;
 
-internal sealed partial class CpuInfoWindows : ICpuInfo
+internal sealed class CpuInfoWindows : ICpuInfo
 {
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
     private struct FILETIME
@@ -18,9 +18,9 @@ internal sealed partial class CpuInfoWindows : ICpuInfo
         public uint dwHighDateTime;
     }
 
-    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool GetSystemTimes(ref FILETIME idleTime, ref FILETIME kernelTime, ref FILETIME userTime);
+    private static extern bool GetSystemTimes(ref FILETIME idleTime, ref FILETIME kernelTime, ref FILETIME userTime);
 
     private static ulong _previousTotalTicks;
     private static ulong _previousIdleTicks;

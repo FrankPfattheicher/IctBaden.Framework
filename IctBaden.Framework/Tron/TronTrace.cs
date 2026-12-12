@@ -234,16 +234,16 @@ public static class TronTrace
     {
         var stack = new StackTrace();
         var frames = stack.GetFrames();
-        if (!frames.Any()) return;
+        // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+        if (frames == null || frames.Length < 3) return;
+        // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
         SetColor(TraceColor.DarkGreen);
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
         var breadcrumbs = frames.Skip(2)
             .Take(3)
             .Where(f => f.GetMethod() != null)
             .Select(f => f.GetMethod()!.Name)
             .Reverse();
-#pragma warning restore CS8602 // Dereference of a possibly null reference.
 
         PrintLine("CallTrail: " + string.Join(" / ", breadcrumbs));
     }
@@ -272,11 +272,11 @@ public static class TronTrace
 
     public static void PrintRxByte(byte data)
     {
-        Send(TronCommand.PrintRxByte, new[] { data });
+        Send(TronCommand.PrintRxByte, [data]);
     }
     public static void PrintTxByte(byte data)
     {
-        Send(TronCommand.PrintTxByte, new[] { data });
+        Send(TronCommand.PrintTxByte, [data]);
     }
 
     public static void PrintRxBuffer(byte[] data)

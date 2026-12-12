@@ -9,9 +9,10 @@ using System.Text.RegularExpressions;
 
 namespace IctBaden.Framework.AppUtils;
 
-public sealed partial class CpuInfoLinux : ICpuInfo
+public sealed class CpuInfoLinux : ICpuInfo
 {
     private const string StatInfo = "/proc/stat";
+    private static Regex? _regexNumbers;
 
     private ulong _prevCpuTime;
     private ulong _prevCpuIdle;
@@ -62,7 +63,6 @@ public sealed partial class CpuInfoLinux : ICpuInfo
     }
 
 #pragma warning disable MA0009
-    [GeneratedRegex(@"\D+", RegexOptions.Singleline)]
-    private static partial Regex RegexNumbers();
+    private static Regex RegexNumbers() => _regexNumbers ??= new Regex(@"\D+", RegexOptions.Singleline);
 #pragma warning restore MA0009
 }

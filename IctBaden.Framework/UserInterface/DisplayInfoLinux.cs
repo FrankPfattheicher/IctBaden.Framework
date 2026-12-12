@@ -9,33 +9,31 @@ namespace IctBaden.Framework.UserInterface;
 /// sudo apt-get install libgtk-3-dev
 /// </summary>
 [SuppressMessage("Design", "MA0026:Fix TODO comment")]
-internal partial class DisplayInfoLinux : IDisplayInfo
+internal class DisplayInfoLinux : IDisplayInfo
 {
     // Importiere gdk_display_open() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    private static partial IntPtr gdk_display_open([MarshalAs(UnmanagedType.LPStr)] string displayName);
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern IntPtr gdk_display_open([MarshalAs(UnmanagedType.LPStr)] string displayName);
     
     // Importiere gdk_display_get_default() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    private static partial IntPtr gdk_display_get_default();
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern IntPtr gdk_display_get_default();
 
     // Importiere gdk_display_get_n_monitors() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    private static partial int gdk_display_get_n_monitors(IntPtr display);
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern int gdk_display_get_n_monitors(IntPtr display);
 
     // Importiere gdk_display_get_monitor() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    private static partial IntPtr gdk_display_get_monitor(IntPtr display, int monitorNum);
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern IntPtr gdk_display_get_monitor(IntPtr display, int monitorNum);
 
     // Importiere gdk_monitor_get_scale_factor() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    private static partial int gdk_monitor_get_scale_factor(IntPtr monitor);
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern int gdk_monitor_get_scale_factor(IntPtr monitor);
 
     // Importiere gdk_monitor_get_geometry() aus der GDK-Bibliothek
-    [LibraryImport("libgdk-3.so.0")]
-    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    private static partial void gdk_monitor_get_geometry(IntPtr monitor, out GdkRectangle geometry);
+    [DllImport("libgdk-3.so.0", CallingConvention = CallingConvention.Cdecl)]
+    private static extern void gdk_monitor_get_geometry(IntPtr monitor, out GdkRectangle geometry);
 
     // Struktur zur Darstellung der Monitor-Geometrie
     [StructLayout(LayoutKind.Sequential)]

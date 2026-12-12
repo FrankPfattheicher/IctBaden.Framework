@@ -117,8 +117,7 @@ public abstract class StateMachine
 
     private void OnTimeout(object? timerName)
     {
-        var name = timerName as string;
-        if (string.IsNullOrEmpty(name))
+        if (timerName is not string name || string.IsNullOrEmpty(name))
             return;
 
         Trace.TraceInformation("OnTimeout:" + name);

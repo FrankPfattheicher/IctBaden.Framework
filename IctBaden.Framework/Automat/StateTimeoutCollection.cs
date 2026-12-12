@@ -1,13 +1,15 @@
-﻿using System.Threading;
-
-namespace IctBaden.Framework.Automat;
+﻿namespace IctBaden.Framework.Automat;
 
 using System.Collections.Generic;
 using System.Linq;
 
 public class StateTimeoutCollection : List<StateTimeout>
 {
-    private readonly Lock _accessLock = new();
+    // ReSharper disable ChangeFieldTypeToSystemThreadingLock
+    #pragma warning disable MA0158
+    private readonly object _accessLock = new();
+    #pragma warning restore MA0158
+    // ReSharper restore ChangeFieldTypeToSystemThreadingLock
 
     internal void Stop(string timerName)
     {

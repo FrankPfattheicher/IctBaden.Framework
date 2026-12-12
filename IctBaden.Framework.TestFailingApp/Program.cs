@@ -8,7 +8,7 @@ internal static class Program
     public static void Main()
     {
         Console.WriteLine("Failing Test App");
-        Trace.Listeners.Add(new ConsoleTraceListener());
+        Trace.Listeners.Add(new TextWriterTraceListener(Console.Out));
 
         PostMortemDebugging.Enable(PostMortemDebugging.HandlerMode.ExitApplication);
 
