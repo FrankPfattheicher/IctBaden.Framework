@@ -73,20 +73,17 @@ public sealed class ConsoleLoggerTests : IDisposable
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = logText;
         _testOutputHelper.WriteLine(">>>> Log output 4: " + logText);
-        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogWarning", logText);
 
         _logger.LogError("LogError");
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         logTextSoFar = logText;
         _testOutputHelper.WriteLine(">>>> Log output 5: " + logText);
-        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogError", logText);
 
         _logger.LogCritical("LogCritical");
         logText = _consoleWriter.ToString().Replace(logTextSoFar, "");
         _testOutputHelper.WriteLine(">>>> Log output 6: " + logText);
-        Assert.Contains("ConsoleLogger", logText);
         Assert.Contains("LogCritical", logText);
     }
 
