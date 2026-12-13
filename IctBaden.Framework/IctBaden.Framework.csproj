@@ -9,7 +9,7 @@
     <Description>Things you will need in your project</Description>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageVersion>10.0.0</PackageVersion>
+    <PackageVersion>10.1.0</PackageVersion>
     <LangVersion>14</LangVersion>
     <AssemblyVersion>3.0.0</AssemblyVersion>
     <FileVersion>3.0.0</FileVersion>
